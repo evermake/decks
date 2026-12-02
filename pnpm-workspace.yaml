@@ -1,0 +1,9 @@
+shamefullyHoist: true
+saveExact: true
+
+allowBuilds:
+  msgpackr-extract: false
+  playwright-chromium: true
+
+packages:
+  - 2026-10-24-effect-intro

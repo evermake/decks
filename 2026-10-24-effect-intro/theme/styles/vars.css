@@ -1,0 +1,9 @@
+html.dark .slidev-layout {
+  --slidev-code-radius: 0px;
+  --slidev-code-border: oklch(27.4% 0.006 286.033);
+  --slidev-code-background: oklch(21% 0.006 285.885 / 60%);
+  --slidev-code-foreground: #e1e4e8;
+  --slidev-code-tab-divider: #222222;
+  --slidev-code-tab-text-color: #98989f;
+  --slidev-code-tab-active-text-color: #dfdfd6;
+}

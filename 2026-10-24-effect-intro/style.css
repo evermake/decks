@@ -1,0 +1,108 @@
+/* Fonts are bundled with the deck instead of loaded from Google Fonts:
+   the headless Chromium used by `slidev export` fails to download them, and the venue Wi-Fi may be bad.
+   Only the weights the deck used from Google Fonts before, so the slides look the same. */
+@import '@fontsource/google-sans/400.css';
+@import '@fontsource/google-sans/600.css';
+@import '@fontsource/jetbrains-mono/200.css';
+@import '@fontsource/jetbrains-mono/300.css';
+@import '@fontsource/jetbrains-mono/400.css';
+@import '@fontsource/jetbrains-mono/600.css';
+
+.slidev-code {
+  @apply font-thin;
+}
+
+/* A column of points next to a code block; used with `v-click` on each `.point`. */
+.split {
+  display: grid;
+  grid-template-columns: 16.5rem minmax(0, 1fr);
+  gap: 1.25rem;
+  align-items: start;
+  margin-top: 1.25rem;
+}
+
+.points {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+.point {
+  padding: 0.55rem 0.8rem;
+  border: 1px solid rgb(255 255 255 / 0.14);
+  border-radius: 0.6rem;
+  background: rgb(255 255 255 / 0.03);
+  color: rgb(255 255 255 / 0.7);
+  font-size: 0.8rem;
+  line-height: 1.4;
+  transition: opacity 0.4s ease, border-color 0.4s ease;
+}
+
+.point > b {
+  display: block;
+  margin-bottom: 0.15rem;
+  color: #fff;
+  font-size: 0.95rem;
+  font-weight: 600;
+}
+
+.point code {
+  font-size: 0.9em;
+}
+
+/* The point being discussed stands out, the ones already covered fade back. */
+.point.slidev-vclick-current {
+  border-color: rgb(255 255 255 / 0.4);
+}
+
+.points > .point.slidev-vclick-prior {
+  opacity: 0.4;
+}
+
+/* When the N-th point spans several clicks, keep it highlighted: `:class="{ 'hold-N': ... }"`.
+   The class goes on `.points`, not on the point: a `:class` binding on an element with `v-click`
+   makes Vue rewrite its class list and drop the `slidev-vclick-*` classes. */
+.points.hold-1 > .point:nth-child(1),
+.points.hold-2 > .point:nth-child(2) {
+  border-color: rgb(255 255 255 / 0.4);
+  opacity: 1;
+}
+
+.point .pro,
+.point .con {
+  position: relative;
+  padding-left: 1rem;
+}
+
+.point .pro::before,
+.point .con::before {
+  position: absolute;
+  left: 0;
+}
+
+.point .pro::before {
+  content: '+';
+  color: #34d399;
+}
+
+.point .con::before {
+  content: '−';
+  color: #f87171;
+}
+
+.point.is-red {
+  border-color: rgb(248 113 113 / 0.6);
+  background: rgb(248 113 113 / 0.08);
+  color: #fca5a5;
+}
+
+.point.is-red > b {
+  color: #f87171;
+}
+
+/* PDF export: anything laid out past a slide's right edge (even clipped, hidden, or scaled down by a
+   transform) makes Chromium widen the print layout and shrink every page of the PDF. Size containment
+   stops slide contents from affecting that; the container already has a fixed size. */
+html.print .print-slide-container {
+  contain: size;
+}

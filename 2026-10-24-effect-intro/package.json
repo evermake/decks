@@ -1,0 +1,17 @@
+{
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "dev": "slidev",
+    "build": "slidev build",
+    "serve": "vite preview --outDir dist --port 3030",
+    "export": "slidev export --format=pdf --with-clicks"
+  },
+  "devDependencies": {
+    "@fontsource/google-sans": "5.3.2",
+    "@fontsource/jetbrains-mono": "5.3.0",
+    "@types/node": "26.4.0",
+    "effect": "4.0.0-rc.108",
+    "playwright-chromium": "1.63.0"
+  }
+}
